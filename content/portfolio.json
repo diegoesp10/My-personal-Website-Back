@@ -1,5 +1,5 @@
 {
-  "revision": "a969a69a58eb410c85a1a8ce10487e06",
+  "revision": "f96a502693e54137bfbbc8536b945e52",
   "profile": {
     "name": "Diego Espina Rodríguez",
     "role": "Backend Developer · .NET / Azure",
@@ -76,47 +76,51 @@
       "experienceId": "wembley-studios"
     },
     {
-      "id": "tercer-tiempo",
-      "title": "Tercer Tiempo",
+      "id": "atilen",
+      "title": "Atilen",
       "category": "Full stack",
-      "description": "Plataforma de rendimiento para el fútbol regional: actas internas comparadas con las de la federación, nota calculada por jugador y vídeo de cada partido, con .NET 10 y Vue 3.",
-      "details": "Tercer Tiempo es una plataforma de seguimiento del rendimiento de cada jugador, partido a partido, pensada para el fútbol asturiano. Cada club nombra al cuerpo técnico de sus equipos temporada a temporada con un código de acceso; el cuerpo técnico gestiona la plantilla, registra tras cada partido el acta interna (minutos, goles, asistencias, tiros, tarjetas) y la compara con el acta oficial que publica la federación. La nota de cada jugador no la pone nadie: se calcula con esos datos. Cada jugador se vincula a su ficha con un código personal y ve cuánto aporta a nivel individual, a su equipo y frente al resto de la liga.\n\nSi el equipo graba el partido, el club o el cuerpo técnico sube el vídeo: un servicio aparte lo recibe por trozos, lo comprime con ffmpeg sin bajar de 1080p y lo sirve a la plantilla; un analizador en Python con GPU detecta jugadores y balón y propone un acta interna a partir de las imágenes.\n\nBackend en .NET 10 por capas con Minimal APIs, Entity Framework Core y SQL Server, dos procesos web (API y servicio de vídeo) y trabajos en segundo plano que sincronizan ligas, partidos, clasificaciones y actas desde fuentes públicas. Frontend en Vue 3 con TypeScript, Tailwind 4, Pinia, ECharts y Three.js. Todo se levanta en contenedores con Docker Compose. En desarrollo, con un piloto con clubes previsto.",
+      "description": "La gestión entera de un club de fútbol amateur, del vestuario a la taquilla: plantillas, entrenamientos, convocatorias, actas con nota calculada, vídeo, taquilla, pases y licencias, con .NET 10 y Vue 3.",
+      "details": "Atilen es la plataforma con la que un club de fútbol de categoría absoluta, amateur, regional o nacional, se gestiona entero. Nació como Tercer Tiempo, un seguimiento del rendimiento de cada jugador partido a partido, y ha crecido hasta cubrir el día a día del club: los técnicos y sus plantillas, los entrenamientos y las convocatorias, el acta de cada partido con su vídeo y la nota de cada jugador, las lesiones y las sanciones, la taquilla de los partidos en casa, los pases con los que otros clubes ven lo interno de un partido, los cambios de horario con el rival y la nota al equipo arbitral. Lo público de cada liga (calendario, clasificación, actas oficiales, previsor de resultados y notas de los árbitros) se consulta sin cuenta.\n\nHay cuatro formas de entrar: el club, que vincula sus equipos y nombra a sus técnicos temporada a temporada; el cuerpo técnico, que gestiona su plantilla; el jugador, que se vincula a su ficha con un código personal; y las cuentas sin club, jugadores y entrenadores con una licencia individual para sus herramientas propias. Lo interno de cada plantilla es privado: de fuera solo se ve con un pase.\n\nBackend en .NET 10 por capas con Minimal APIs, Entity Framework Core y SQL Server, dos procesos web (API y servicio de vídeo), vídeos en Cloudflare R2, licencias por suscripción con Stripe, notificaciones Web Push y correo en cola. Frontend en Vue 3 con TypeScript, Tailwind 4, Pinia, ECharts y FullCalendar. Todo en contenedores con Docker Compose e integración continua en GitHub Actions. En desarrollo, en beta cerrada con clubes por invitación.",
       "sections": [
         {
-          "title": "Tres cuentas y un límite de privacidad",
-          "text": "Hay tres tipos de cuenta: club, cuerpo técnico y jugador. El club se da de alta eligiendo su nombre en un catálogo que agrupa el primer equipo y los filiales, y emite nombramientos para cada equipo y temporada: un rol, un código de acceso de un solo uso y una validez que nunca pasa del final de la temporada. El club puede acortarla, prorrogarla o revocarla, y al revocarla el técnico sale del cuerpo técnico.\n\nLa plantilla de un equipo en una temporada es el agregado central y el límite de privacidad: nace privada, solo la ven su cuerpo técnico y los jugadores vinculados, y el cuerpo técnico decide si hacerla pública. Cada ficha de jugador tiene un código personal de doce caracteres que genera el club o un técnico vigente; el jugador se da de alta solo con ese código, no escribe su nombre, y el código se consume al vincular."
+          "title": "De Tercer Tiempo a Atilen",
+          "text": "El proyecto empezó como Tercer Tiempo: el cuerpo técnico registraba el acta interna de cada partido y la app calculaba la nota de cada jugador y la comparaba con el acta oficial de la federación. En cuanto los primeros clubes lo probaron, lo que pedían era lo de alrededor: pasar lista en los entrenamientos, convocar, saber quién está lesionado o sancionado, cobrar la entrada en casa, enseñar un partido a otro club. El alcance pasó del jugador al club entero y el nombre cambió con él.\n\nEl cambio de nombre fue un trabajo en sí: proyectos, espacios de nombres, contenedores, redes, volúmenes, bases de datos, secretos y carpetas de usuario. Una migración renombra en cada base los textos que decían el nombre viejo y un script migra un equipo que ya tenía Tercer Tiempo sin borrar nada, diciendo al final qué queda con el nombre antiguo. GitHub redirige los repositorios antiguos a los nuevos."
         },
         {
-          "title": "Datos reales de las ligas asturianas",
-          "text": "Las ligas, equipos, partidos, clasificaciones y plantillas se sincronizan desde la API pública de futbolasturiano.es, respetando su robots.txt, con un User-Agent propio y un ritmo de una petición cada 150 milisegundos. La sincronización es idempotente y va liga a liga, de modo que un fallo en una no impide actualizar las demás. Cubre de 1ª a 3ª RFEF y las categorías regionales, y se puede cambiar por un proveedor de datos ficticios para trabajar sin red.\n\nLos escudos son siempre propios: la API los descarga una vez, los guarda con versión y los sirve ella misma con caché, sin enlazar a webs de terceros. El club puede sustituir los de sus equipos y corregir fichas de la plantilla publicada sin que la siguiente sincronización las pise."
+          "title": "Cuentas, nombramientos y la plantilla como límite de privacidad",
+          "text": "El club se da de alta eligiendo su nombre en un catálogo que agrupa el primer equipo y sus filiales, y emite nombramientos para cada equipo y temporada: un rol, un código de acceso de un solo uso y una validez que nunca pasa del final de la temporada. El club lo consulta todo, pero no escribe en las plantillas: eso es del cuerpo técnico. En la beta cerrada, el alta de un club exige además una invitación de un solo uso.\n\nLa plantilla de un equipo en una temporada es el agregado central y el límite de privacidad: nace privada y su cuerpo técnico decide si hacerla pública. Cada ficha tiene un código personal de doce caracteres con el que el jugador se da de alta sin escribir su nombre; solo mayores de edad. Jugadores y entrenadores sin club se dan de alta con una licencia individual para sus herramientas propias, que nunca abre lo privado de ningún equipo."
         },
         {
-          "title": "El acta interna frente al acta oficial",
-          "text": "Tras cada partido el cuerpo técnico registra el acta interna de su plantilla. En paralelo, un trabajo en segundo plano lee el acta oficial de la federación (árbitro, alineaciones, minutos de entrada y salida, goles, tarjetas y sucesos en orden) solo para los partidos de equipos con plantilla en la app, y un comparador enfrenta las dos. Las actas completas no se vuelven a descargar.\n\nLa nota de cada jugador se calcula a partir de esos datos con unos pesos ajustables, y las estadísticas se comparan a nivel individual, con el equipo y frente al resto de la liga. Antes de cada partido, una previa estima las probabilidades con un modelo de Poisson sobre goles a favor y en contra, fuerza de cada equipo y ventaja local, y resume forma, balance, jugadores en racha y disciplina del rival a partir de las actas oficiales."
+          "title": "Entrenamientos, convocatorias y agenda",
+          "text": "Cada plantilla tiene su biblioteca de ejercicios (tipo, minutos, descripción, material) y cada sesión guarda su copia, de modo que cambiar la biblioteca no toca lo ya preparado. Una sesión tiene tipo, hora, duración y lugar, y con repetición semanal se genera una por día hasta la fecha tope. Toda la plantilla entra como citada: el jugador avisa de que falta antes de que empiece y el cuerpo técnico pasa lista. Los jugadores a prueba entrenan sin ficha y, si les hacen ficha, su historial pasa a la plantilla.\n\nLa convocatoria de un partido lleva una línea por jugador: en borrador solo la ven técnicos y club, al publicarla se avisa a toda la plantilla, el convocado la firma y cada línea lleva un check de entregado y un doble check de visto, como en un chat; el cuerpo técnico puede reenviarla a quien no la ha abierto. Un sancionado no se puede convocar. Entrenamientos y partidos se ven juntos en la agenda de cada cuenta: la del técnico, la del club con todos sus equipos y la del jugador."
         },
         {
-          "title": "Vídeo de partido: subida reanudable y compresión",
-          "text": "El vídeo lo atiende un segundo proceso web con las mismas capas, la misma base de datos y el mismo JWT que la API, para que subir, servir y comprimir archivos de varios gigabytes no la cargue. La subida es por trozos de 16 MB y reanudable: se abre una sesión, cada trozo se escribe desde el desplazamiento ya confirmado, así un reintento nunca corrompe el temporal, y se publica al completar. Admite hasta 20 GB, solo mp4 o webm, y comprueba antes que el archivo cabe en el disco.\n\nAl publicarse, un worker lo recomprime con ffmpeg a H.264 sin bajar de 1080p, calidad constante y faststart: un partido grabado con un móvil pasa de unos 6 GB a dos o tres veces menos. La reproducción y la descarga van por rangos y con tickets; la plantilla lo ve gratis y quien no es de ella necesita un pase del partido, con una pasarela de pago simulada a la espera de la real."
+          "title": "Acta interna, acta oficial y nota calculada",
+          "text": "Tras cada partido el cuerpo técnico registra el acta interna: minutos, goles, asistencias, tiros, pases, paradas, tarjetas. La nota de cada jugador no la pone nadie: se calcula con esos datos y se compara a nivel individual, con el equipo y frente al resto de la liga. Un trabajo en segundo plano lee el acta oficial de la federación para los partidos de equipos con plantilla y un comparador enfrenta las dos. El equipo apunta además lo colectivo que el acta pública no trae (posesión, córners, faltas, balón parado) y el jugador puede proponer correcciones a su línea, que decide su cuerpo técnico.\n\nAlrededor del acta: las lesiones, con catálogo de tipos y zonas, alta, recaídas y documentos privados, y propuestas que salen de las crónicas de prensa hasta que el técnico las confirma; las sanciones, calculadas con las actas (quinta amarilla, doble amarilla, roja) y corregidas por lo que publica el comité; la nota a los árbitros, con la opción de no votar y un filtro de palabras prohibidas que mantiene el administrador; y la previa de cada partido, con probabilidades por un modelo de Poisson a partir de las actas oficiales."
         },
         {
-          "title": "Analizador de vídeo con GPU",
-          "text": "Cuando un vídeo queda listo entra en una cola de análisis. Un programa aparte en Python, con GPU, detecta y sigue a los jugadores y al balón, separa los dos equipos, calibra el campo con las medidas que el club apunta de su terreno de juego y saca posesión, mapas, eventos candidatos y una propuesta de acta interna en JSON. Un modelo de lenguaje, Claude u Ollama en local, puede confirmar los eventos y redactar.\n\nEl servicio de vídeo lo lanza como proceso externo, lee su progreso y guarda el resultado con una medida de calidad: fotogramas analizados, porcentaje con balón y porcentaje con el campo calibrado. Por debajo de unos umbrales, la propuesta se marca como poco fiable en lugar de darse por buena."
+          "title": "Vídeo: subida reanudable, R2, compresión y Ojeador",
+          "text": "El vídeo lo atiende un segundo proceso web con las mismas capas, la misma base de datos y el mismo JWT que la API. La subida va por trozos y es reanudable, hasta 20 GB, solo mp4 o webm. Los archivos viven en un bucket de Cloudflare R2; como R2 no tiene tope de gasto, lo pone la app: cada licencia de club incluye un espacio de vídeo ampliable por bloques, se cuenta lo que ocupan todos sus equipos y la campanita avisa al pasar del 80 % y del 95 %.\n\nAl publicarse, un worker recomprime con ffmpeg a H.264 sin bajar de 1080p, calidad constante y faststart, y la reproducción va por rangos con tickets. Después entra en la cola del analizador Ojeador, un programa aparte en Python con GPU que detecta y sigue jugadores y balón, separa los equipos, calibra el campo con las medidas del terreno de juego y propone un acta interna, con una medida de calidad que marca la propuesta como poco fiable por debajo de unos umbrales."
+        },
+        {
+          "title": "Licencias, pases y taquilla",
+          "text": "La licencia es del club (cubre sus equipos, técnicos y jugadores) o individual. Empieza con una prueba y sigue como suscripción mensual o anual que se renueva sola, con unos días de cortesía; sin licencia vigente se pierde el acceso a lo privado, que se conserva, nunca a lo público. Se cobra por partidas: la del club, cada licencia de técnico y las ampliaciones de espacio, con cobro proporcional a mitad de periodo. Precios y límites los cambia el administrador. La pasarela es Stripe Checkout, o una simulada que hace de Stripe sin cobrar, y los avisos de pago van a una cola que se reintenta con esperas crecientes.\n\nUn pase abre a una cuenta lo interno de un partido jugado: acta, vídeo o ambos. Es un código de doce caracteres de un solo canje que caduca a los treinta días, se puede mandar directamente a otro club, técnico o jugador, o pedirse desde la app sobre una plantilla pública, y una vez canjeado ya no se revoca. El club vende pases y cobra su saldo. La taquilla cubre solo los partidos en casa: se abre el día del partido, con un enlace para la puerta que cuenta entradas en directo, se corrige a mano con la taquilla cerrada y se exporta a CSV para Excel. También admite partidos propios que la liga no trae, como amistosos."
+        },
+        {
+          "title": "Cambios de horario, avisos, push y correo",
+          "text": "Un partido que no ha empezado puede pedir otra fecha y hora: una negociación en la que la última propuesta es la que vale y la tiene que aceptar el rival; al acordarlo, si la liga tiene correo de federación, se le envía con copia a los dos clubes. La fecha oficial no se toca: manda el calendario de la liga, y las respuestas simultáneas se resuelven con control de concurrencia.\n\nLos avisos de la campanita son de cualquier cuenta y salen también como notificaciones Web Push, cifradas y firmadas con VAPID, en los navegadores donde cada cuenta las activa; se admiten solo los servicios push de Google, Mozilla, Apple y Microsoft, y las suscripciones muertas se retiran solas. El correo (restablecer contraseña, cambios de horario acordados) sale por una cola en memoria que no hace esperar a quien lo pide, con reintentos para los fallos pasajeros y descarte de los definitivos, sin guardar nunca direcciones completas ni contenido en el registro."
         },
         {
           "title": "Arquitectura y API",
-          "text": "El backend separa Domain, Application, Repository, Infrastructure, Hosting, Api y Videos. Los endpoints son Minimal APIs agrupadas por recurso que llaman a una fachada en una línea; la validación va con FluentValidation; Identity guarda las credenciales y el JWT lleva el tipo de cuenta. La documentación es OpenAPI 3.1 nativa de .NET con referencia Scalar, siempre abierta en desarrollo y protegida con usuario y contraseña fuera de él.\n\nLos errores salen como ProblemDetails con códigos y mensajes guardados en base de datos. Un límite de llamadas por IP y por endpoint bloquea con escalones crecientes y responde 429 con Retry-After. Los trabajos en segundo plano dejan historial de cada ejecución y de cada llamada a webs externas, y una página de administración oculta permite lanzarlos a mano y ver las descargas en directo."
+          "text": "El backend separa Domain, Application, Repository, Infrastructure, Hosting, Api y Videos. Los endpoints son Minimal APIs agrupadas por recurso que llaman a una fachada en una línea; la validación va con FluentValidation; Identity guarda las credenciales y el JWT lleva el tipo de cuenta. Hay dos contextos de datos: la base del entorno y una copia de datos reales con su bloqueo. La documentación es OpenAPI 3.1 nativa con referencia Scalar, protegida fuera de desarrollo.\n\nLos errores salen como ProblemDetails con códigos y mensajes en base de datos. Un límite de llamadas por IP y por endpoint bloquea con escalones crecientes. Los trabajos en segundo plano (ligas, actas, renovaciones, pagos, avisos de espacio) dejan historial de cada ejecución y de cada llamada externa, y una página de administración oculta, con segundo factor por QR, permite lanzarlos y ver las descargas en directo."
         },
         {
-          "title": "Frontend en Vue 3",
-          "text": "La SPA está en Vue 3 con TypeScript estricto, Vite y Tailwind 4 con configuración solo en CSS: todos los colores son variables con un valor por tema, así que las vistas no saben si están en claro u oscuro. Pinia lleva la sesión y Vue Router las guardas de acceso. Los gráficos son ECharts con un tema propio y en un chunk aparte que solo se descarga en las páginas que los usan.\n\nLa portada tiene un balón 3D en Three.js generado en código, con los doce pentágonos en los vértices de un icosaedro, que se descarga cuando el navegador está ocioso, se pausa fuera de pantalla y cae a un SVG si no hay WebGL o el usuario prefiere menos animación. GSAP anima el balón de carga y las líneas del campo de fondo. Hay un banner de sincronización, páginas de error con reintento y textos legales redactados conforme al RGPD."
-        },
-        {
-          "title": "Docker y entornos",
-          "text": "La API, el servicio de vídeo con ffmpeg y el frontal se levantan en contenedores unidos por una red: el Nginx del frontal reenvía /api al contenedor de la API y /media al de vídeo, de modo que web, API y vídeo comparten origen. Hay entornos de desarrollo, de datos ficticios con clubes inventados, de piloto con clubes reales y de producción con secretos en un fichero de entorno. Al arrancar, la API crea la base de datos si no existe, aplica las migraciones y sincroniza las ligas: una base vacía queda lista con datos reales en minutos.\n\nQuedan por delante la pasarela de pago real, refresh tokens y eventos de dominio con outbox, para los que ya hay puntos de extensión."
+          "title": "Frontend, Docker e integración continua",
+          "text": "La SPA es Vue 3.5 con TypeScript estricto, Vite 8 sobre Rolldown con dos complementos propios (precarga de la fuente y un .gz por archivo que Nginx sirve tal cual), Tailwind 4 con tema claro y oscuro por variables, Pinia, Vue Router con guardas y VueUse. ECharts para los gráficos y FullCalendar para las agendas, cada uno en su chunk; Three.js solo para mover con el viento el césped del fondo; Plyr para el vídeo, jsPDF para el acta en papel y un QR para el segundo factor del administrador. Un service worker recibe las notificaciones push.\n\nLa API, el servicio de vídeo con ffmpeg y el frontal se levantan en contenedores unidos por una red, con entornos de desarrollo, datos ficticios, piloto y producción. Cada pull request a main compila y pasa las pruebas en GitHub Actions con un SQL Server temporal, y main no deja fusionar si fallan. Queda la pasarela real en producción, el despliegue continuo cuando haya servidor y abrir la beta más allá de los clubes invitados."
         }
       ],
       "year": "2026",
-      "status": "En desarrollo",
+      "status": "En desarrollo · beta cerrada",
       "url": "",
       "image": "",
       "tags": [
@@ -126,41 +130,45 @@
         "SQL Server",
         "ASP.NET Identity",
         "JWT",
-        "FluentValidation",
         "OpenAPI",
+        "Stripe",
+        "Cloudflare R2",
         "ffmpeg",
         "Python",
+        "Web Push",
         "Vue 3",
         "TypeScript",
         "Tailwind CSS",
         "Pinia",
         "ECharts",
-        "Three.js",
+        "FullCalendar",
         "Docker Compose",
-        "Nginx"
+        "GitHub Actions"
       ],
       "art": "pitch",
       "featured": true,
       "highlights": [
-        "Club, cuerpo técnico y jugador: nombramientos con código y la plantilla como límite de privacidad",
-        "Datos reales de las ligas asturianas sincronizados desde fuentes públicas, con respeto a robots.txt",
-        "Acta interna por partido comparada con el acta oficial de la federación",
-        "Nota de cada jugador calculada, nunca puesta a mano, y comparativa frente a la liga",
+        "Club, cuerpo técnico, jugador y cuentas sin club; la plantilla como límite de privacidad",
+        "Entrenamientos con biblioteca de ejercicios, asistencia y jugadores a prueba",
+        "Convocatorias con firma, entregado y visto, y agenda conjunta de entrenamientos y partidos",
+        "Acta interna comparada con la oficial, nota calculada, lesiones, sanciones y nota a los árbitros",
         "Previa de partido con probabilidades a partir de las actas oficiales",
-        "Vídeo de partido: subida por trozos reanudable hasta 20 GB y compresión con ffmpeg a 1080p",
-        "Analizador de vídeo en Python con GPU que propone el acta a partir de las imágenes",
-        "Dos procesos web, API y vídeo, con las mismas capas, JWT y base de datos",
-        "OpenAPI 3.1 nativo, límite de llamadas con bloqueos escalonados y trabajos con historial",
-        "Vue 3, Tailwind 4, ECharts y Three.js, todo en contenedores con Docker Compose"
+        "Vídeo en Cloudflare R2: subida reanudable, compresión con ffmpeg y análisis con Ojeador (Python, GPU)",
+        "Licencias por suscripción con Stripe: prueba, técnicos, espacio de vídeo y cobros proporcionales",
+        "Pases de un solo canje entre clubes, técnicos y jugadores, y saldo del club",
+        "Taquilla de los partidos en casa con enlace de puerta en directo y exportación a CSV",
+        "Cambios de horario negociados con el rival y enviados por correo a la federación",
+        "Avisos por Web Push con VAPID y correo en cola con reintentos",
+        "Vue 3, Tailwind 4, ECharts y FullCalendar; Docker Compose y CI en GitHub Actions"
       ],
       "links": [
         {
           "label": "Repositorio backend",
-          "url": "https://github.com/diegoesp10/TercerTiempo-Back"
+          "url": "https://github.com/diegoesp10/Atilen-Back"
         },
         {
           "label": "Repositorio frontend",
-          "url": "https://github.com/diegoesp10/TercerTiempo-Front"
+          "url": "https://github.com/diegoesp10/Atilen-Front"
         }
       ],
       "experienceId": ""
