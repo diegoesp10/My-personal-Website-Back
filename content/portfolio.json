@@ -1,5 +1,5 @@
 {
-  "revision": "f96a502693e54137bfbbc8536b945e52",
+  "revision": "4373982bfa53487a9229c40732e2e433",
   "profile": {
     "name": "Diego Espina Rodríguez",
     "role": "Backend Developer · .NET / Azure",
@@ -80,7 +80,7 @@
       "title": "Atilen",
       "category": "Full stack",
       "description": "La gestión entera de un club de fútbol amateur, del vestuario a la taquilla: plantillas, entrenamientos, convocatorias, actas con nota calculada, vídeo, taquilla, pases y licencias, con .NET 10 y Vue 3.",
-      "details": "Atilen es la plataforma con la que un club de fútbol de categoría absoluta, amateur, regional o nacional, se gestiona entero. Nació como Tercer Tiempo, un seguimiento del rendimiento de cada jugador partido a partido, y ha crecido hasta cubrir el día a día del club: los técnicos y sus plantillas, los entrenamientos y las convocatorias, el acta de cada partido con su vídeo y la nota de cada jugador, las lesiones y las sanciones, la taquilla de los partidos en casa, los pases con los que otros clubes ven lo interno de un partido, los cambios de horario con el rival y la nota al equipo arbitral. Lo público de cada liga (calendario, clasificación, actas oficiales, previsor de resultados y notas de los árbitros) se consulta sin cuenta.\n\nHay cuatro formas de entrar: el club, que vincula sus equipos y nombra a sus técnicos temporada a temporada; el cuerpo técnico, que gestiona su plantilla; el jugador, que se vincula a su ficha con un código personal; y las cuentas sin club, jugadores y entrenadores con una licencia individual para sus herramientas propias. Lo interno de cada plantilla es privado: de fuera solo se ve con un pase.\n\nBackend en .NET 10 por capas con Minimal APIs, Entity Framework Core y SQL Server, dos procesos web (API y servicio de vídeo), vídeos en Cloudflare R2, licencias por suscripción con Stripe, notificaciones Web Push y correo en cola. Frontend en Vue 3 con TypeScript, Tailwind 4, Pinia, ECharts y FullCalendar. Todo en contenedores con Docker Compose e integración continua en GitHub Actions. En desarrollo, en beta cerrada con clubes por invitación.",
+      "details": "Atilen es la plataforma con la que un club de fútbol de categoría absoluta, amateur, regional o nacional, se gestiona entero. Nació como Tercer Tiempo, un seguimiento del rendimiento de cada jugador partido a partido, y ha crecido hasta cubrir el día a día del club: los técnicos y sus plantillas, los entrenamientos y las convocatorias, el acta de cada partido con su vídeo y la nota de cada jugador, las lesiones y las sanciones, la taquilla de los partidos en casa, los pases con los que otros clubes ven lo interno de un partido, los cambios de horario con el rival y la nota al equipo arbitral. Lo público de cada liga (calendario, clasificación, actas oficiales, previsor de resultados y notas de los árbitros) se consulta sin cuenta.\n\nHay cuatro formas de entrar: el club, que vincula sus equipos y nombra a sus técnicos temporada a temporada; el cuerpo técnico, que gestiona su plantilla; el jugador, que se vincula a su ficha con un código personal; y las cuentas sin club, jugadores y entrenadores con una licencia individual para sus herramientas propias. Lo interno de cada plantilla es privado: de fuera solo se ve con un pase.\n\nBackend en .NET 10 por capas con Minimal APIs, Entity Framework Core y SQL Server, dos procesos web (API y servicio de vídeo), vídeos en Cloudflare R2, licencias por suscripción con Stripe, notificaciones Web Push, correo en cola, copias de seguridad cifradas y registro de actividad. Frontend en Vue 3 con TypeScript, Tailwind 4, Pinia, ECharts y FullCalendar, instalable como app y con el acta utilizable sin cobertura. Todo en contenedores con Docker Compose e integración continua en GitHub Actions con tests unitarios, de componentes y de punta a punta. Listo para el piloto con clubes por invitación.",
       "sections": [
         {
           "title": "De Tercer Tiempo a Atilen",
@@ -96,7 +96,7 @@
         },
         {
           "title": "Acta interna, acta oficial y nota calculada",
-          "text": "Tras cada partido el cuerpo técnico registra el acta interna: minutos, goles, asistencias, tiros, pases, paradas, tarjetas. La nota de cada jugador no la pone nadie: se calcula con esos datos y se compara a nivel individual, con el equipo y frente al resto de la liga. Un trabajo en segundo plano lee el acta oficial de la federación para los partidos de equipos con plantilla y un comparador enfrenta las dos. El equipo apunta además lo colectivo que el acta pública no trae (posesión, córners, faltas, balón parado) y el jugador puede proponer correcciones a su línea, que decide su cuerpo técnico.\n\nAlrededor del acta: las lesiones, con catálogo de tipos y zonas, alta, recaídas y documentos privados, y propuestas que salen de las crónicas de prensa hasta que el técnico las confirma; las sanciones, calculadas con las actas (quinta amarilla, doble amarilla, roja) y corregidas por lo que publica el comité; la nota a los árbitros, con la opción de no votar y un filtro de palabras prohibidas que mantiene el administrador; y la previa de cada partido, con probabilidades por un modelo de Poisson a partir de las actas oficiales."
+          "text": "Tras cada partido el cuerpo técnico registra el acta interna: minutos, goles, asistencias, tiros, pases, paradas, tarjetas. La nota de cada jugador no la pone nadie: se calcula con esos datos y se compara a nivel individual, con el equipo y frente al resto de la liga. Un trabajo en segundo plano lee el acta oficial de la federación para los partidos de equipos con plantilla y un comparador enfrenta las dos. El equipo apunta además lo colectivo que el acta pública no trae (posesión, córners, faltas, balón parado) y el jugador puede proponer correcciones a su línea, que decide su cuerpo técnico. Cada línea del acta lleva su versión: si dos personas la editan a la vez, la segunda recibe un 409 y nadie pisa a nadie; y desde el móvil se prepara el acta para el campo, se rellena como borrador y se envía cuando vuelve la cobertura.\n\nAlrededor del acta: las lesiones, con catálogo de tipos y zonas, alta, recaídas y documentos privados, y propuestas que salen de las crónicas de prensa hasta que el técnico las confirma; las sanciones, calculadas con las actas (quinta amarilla, doble amarilla, roja) y corregidas por lo que publica el comité; la nota a los árbitros, con la opción de no votar y un filtro de palabras prohibidas que mantiene el administrador; y la previa de cada partido, con probabilidades por un modelo de Poisson a partir de las actas oficiales."
         },
         {
           "title": "Vídeo: subida reanudable, R2, compresión y Ojeador",
@@ -111,16 +111,20 @@
           "text": "Un partido que no ha empezado puede pedir otra fecha y hora: una negociación en la que la última propuesta es la que vale y la tiene que aceptar el rival; al acordarlo, si la liga tiene correo de federación, se le envía con copia a los dos clubes. La fecha oficial no se toca: manda el calendario de la liga, y las respuestas simultáneas se resuelven con control de concurrencia.\n\nLos avisos de la campanita son de cualquier cuenta y salen también como notificaciones Web Push, cifradas y firmadas con VAPID, en los navegadores donde cada cuenta las activa; se admiten solo los servicios push de Google, Mozilla, Apple y Microsoft, y las suscripciones muertas se retiran solas. El correo (restablecer contraseña, cambios de horario acordados) sale por una cola en memoria que no hace esperar a quien lo pide, con reintentos para los fallos pasajeros y descarte de los definitivos, sin guardar nunca direcciones completas ni contenido en el registro."
         },
         {
+          "title": "Listo para el piloto: datos personales, copias y aislamiento",
+          "text": "Antes de abrir el piloto, lo que no se ve. Cada cuenta puede descargar un ZIP con todo lo que Atilen guarda de ella y darse de baja: la cuenta se cierra al pedirlo y se borra a los treinta días, con opción de cancelar la baja al volver a entrar; una purga aplica los plazos de conservación. Un registro de actividad anota los accesos y cambios del administrador, licencias, pases, nombramientos y contraseñas, con su visor y sus plazos en la política de privacidad. Las copias de seguridad van cifradas y se restauran en una prueba semanal.\n\nUna batería de pruebas de aislamiento recorre cada endpoint con cuentas de otro club y obliga a cubrir los nuevos: cada club, solo lo suyo. Los clubes piden el piloto desde la app, el administrador recibe los avisos y «Mi club» guía los primeros pasos. Los técnicos pueden añadir sus titulaciones al perfil."
+        },
+        {
           "title": "Arquitectura y API",
           "text": "El backend separa Domain, Application, Repository, Infrastructure, Hosting, Api y Videos. Los endpoints son Minimal APIs agrupadas por recurso que llaman a una fachada en una línea; la validación va con FluentValidation; Identity guarda las credenciales y el JWT lleva el tipo de cuenta. Hay dos contextos de datos: la base del entorno y una copia de datos reales con su bloqueo. La documentación es OpenAPI 3.1 nativa con referencia Scalar, protegida fuera de desarrollo.\n\nLos errores salen como ProblemDetails con códigos y mensajes en base de datos. Un límite de llamadas por IP y por endpoint bloquea con escalones crecientes. Los trabajos en segundo plano (ligas, actas, renovaciones, pagos, avisos de espacio) dejan historial de cada ejecución y de cada llamada externa, y una página de administración oculta, con segundo factor por QR, permite lanzarlos y ver las descargas en directo."
         },
         {
           "title": "Frontend, Docker e integración continua",
-          "text": "La SPA es Vue 3.5 con TypeScript estricto, Vite 8 sobre Rolldown con dos complementos propios (precarga de la fuente y un .gz por archivo que Nginx sirve tal cual), Tailwind 4 con tema claro y oscuro por variables, Pinia, Vue Router con guardas y VueUse. ECharts para los gráficos y FullCalendar para las agendas, cada uno en su chunk; Three.js solo para mover con el viento el césped del fondo; Plyr para el vídeo, jsPDF para el acta en papel y un QR para el segundo factor del administrador. Un service worker recibe las notificaciones push.\n\nLa API, el servicio de vídeo con ffmpeg y el frontal se levantan en contenedores unidos por una red, con entornos de desarrollo, datos ficticios, piloto y producción. Cada pull request a main compila y pasa las pruebas en GitHub Actions con un SQL Server temporal, y main no deja fusionar si fallan. Queda la pasarela real en producción, el despliegue continuo cuando haya servidor y abrir la beta más allá de los clubes invitados."
+          "text": "La SPA es Vue 3.5 con TypeScript estricto, Vite 8 sobre Rolldown con dos complementos propios (precarga de la fuente y un .gz por archivo que Nginx sirve tal cual), Tailwind 4 con tema claro y oscuro por variables, Pinia, Vue Router con guardas y VueUse. ECharts para los gráficos y FullCalendar para las agendas, cada uno en su chunk; Three.js solo para mover con el viento el césped del fondo; Plyr para el vídeo, jsPDF para el acta en papel y un QR para el segundo factor del administrador. Es instalable como app en el móvil, con accesos directos, tamaño de dedo y notch cuidados, y un service worker recibe las notificaciones push. Se instala con pnpm, pasa ESLint sin un solo aviso, tests unitarios y de componentes con Vitest y de punta a punta con Playwright contra el build con la API simulada, y Lighthouse en la CI; gráficas y calendario comprobados a 360 px.\n\nLa API, el servicio de vídeo con ffmpeg y el frontal se levantan en contenedores unidos por una red, con entornos de desarrollo, datos ficticios, piloto y producción. Cada pull request a main compila con los analizadores en modo Recommended, pasa las pruebas en GitHub Actions con un SQL Server temporal, construye las imágenes de la API y del vídeo y arranca la del frontal para comprobar que Nginx sirve la web; main no deja fusionar si algo falla. Queda la pasarela real en producción y el despliegue continuo cuando haya servidor."
         }
       ],
       "year": "2026",
-      "status": "En desarrollo · beta cerrada",
+      "status": "Listo para el piloto · beta cerrada",
       "url": "",
       "image": "",
       "tags": [
@@ -129,7 +133,6 @@
         "Entity Framework Core",
         "SQL Server",
         "ASP.NET Identity",
-        "JWT",
         "OpenAPI",
         "Stripe",
         "Cloudflare R2",
@@ -139,9 +142,10 @@
         "Vue 3",
         "TypeScript",
         "Tailwind CSS",
-        "Pinia",
         "ECharts",
         "FullCalendar",
+        "Vitest",
+        "Playwright",
         "Docker Compose",
         "GitHub Actions"
       ],
@@ -159,7 +163,11 @@
         "Taquilla de los partidos en casa con enlace de puerta en directo y exportación a CSV",
         "Cambios de horario negociados con el rival y enviados por correo a la federación",
         "Avisos por Web Push con VAPID y correo en cola con reintentos",
-        "Vue 3, Tailwind 4, ECharts y FullCalendar; Docker Compose y CI en GitHub Actions"
+        "Vue 3, Tailwind 4, ECharts y FullCalendar; Docker Compose y CI en GitHub Actions",
+        "Acta en el campo: borrador en el móvil, envío sin cobertura y versión por línea contra pisadas",
+        "Datos personales: descarga de la cuenta en ZIP, baja a los 30 días, registro de actividad y purga",
+        "Copias de seguridad cifradas con prueba de restauración semanal y pruebas de aislamiento entre clubes",
+        "App instalable; ESLint, Vitest, Playwright y Lighthouse en la CI"
       ],
       "links": [
         {
@@ -217,9 +225,17 @@
       "id": "peluqueria-lucia",
       "title": "Peluquería Lucía Espina",
       "category": "Full stack",
-      "description": "Web pública y gestión de una peluquería, en producción: ASP.NET Core 10 y SQL Server en Azure App Service, publicada con GitHub Actions y Cloudflare.",
-      "details": "Web y gestión interna de la Peluquería Ecológica Lucía Espina, en producción en luciapeluqueriaecologica.com. Una misma aplicación reúne la web pública del salón, en español e inglés, y una administración privada para el trabajo diario: clientes e historial, visitas y cobros, catálogo con precios, tickets, reseñas verificadas y exportación a Excel.\n\nLa parte pública incluye una agenda propia: muestra disponibilidad, recoge solicitudes de cita y las confirma mediante enlaces privados con caducidad. Las reseñas se verifican con el código de un ticket cobrado y se moderan desde el panel. La administración exige contraseña y Microsoft Authenticator, con códigos de recuperación, sesiones revocables y protección CSRF.\n\nArquitectura por capas: Domain, Application, Infrastructure y Web. ASP.NET Core MVC con vistas Razor, Entity Framework Core y SQL Server; bibliotecas independientes para correo y WhatsApp. Las secciones siguientes recorren cómo la llevé del ordenador del salón a Azure y cómo se publica cada versión.",
+      "description": "Web pública y gestión completa de una peluquería, en producción: ASP.NET Core 10 MVC y SQL Server en Azure App Service, publicada con GitHub Actions y Cloudflare.",
+      "details": "Web y gestión interna de la Peluquería Ecológica Lucía Espina, en producción en luciapeluqueriaecologica.com. Una misma aplicación ASP.NET Core 10 MVC, con vistas Razor, reúne la web pública del salón, en español e inglés, y una administración privada para el trabajo diario: visitas y cobros, clientes con su historial, catálogo de servicios, productos de la tienda con su stock, gastos, tickets de caja, reseñas verificadas, sorteos y exportación a Excel para la gestoría.\n\nLa parte pública incluye una agenda propia: muestra disponibilidad, recoge solicitudes de cita y las confirma mediante enlaces privados con caducidad; una cita confirmada ya es su visita y se cobra desde la agenda. Las reseñas se verifican con el código de un ticket cobrado y se moderan desde el panel. La administración exige contraseña y Microsoft Authenticator, con códigos de recuperación, sesiones revocables y protección CSRF.\n\nArquitectura por capas: Domain, Application, Infrastructure y Web. Entity Framework Core y SQL Server; bibliotecas independientes para correo y WhatsApp. Las secciones siguientes recorren lo que gestiona, cómo la llevé del ordenador del salón a Azure y cómo se publica cada versión.",
       "sections": [
+        {
+          "title": "Lo que gestiona el salón cada día",
+          "text": "Cada visita registra lo que se le hace a cada cliente con el precio de ese día, de modo que cambiar un precio del catálogo no altera lo ya registrado. El cobro es en efectivo, con tarjeta o mixto, con una calculadora del cambio que suma billetes y monedas y dice qué devolver; hasta cobrar, la visita se edita. El ticket de caja se imprime en la impresora térmica del salón por USB desde el navegador, con WebUSB, también con la web publicada en Azure.\n\nLos productos de la tienda tienen referencia, código de barras con lector, fotos, categorías con borrado lógico, stock que se descuenta al cobrar e historial de entradas, usos, recuentos y coste de compra. Los gastos del salón (personal, cuota, alquiler, dietas) se anotan con su tipo y forma de pago, y salen en el panel y en el Excel, que separa facturado, cobrado, gastos y resultado en hojas distintas. Cada cliente puede tener su canal de aviso preferido, correo o WhatsApp, y un servicio puede marcarse como compatible con otras citas a la misma hora, como un tinte mientras actúa."
+        },
+        {
+          "title": "Agenda, sorteos y web pública",
+          "text": "La agenda pública recoge solicitudes en /citas, propone y confirma mediante enlaces privados con caducidad, y en el panel se gestiona con horarios, cuidados más largos que el tramo y reserva sin recargas. Los avisos salen por correo o por WhatsApp según la preferencia del cliente.\n\nLos sorteos reparten un lote de premios, servicios, productos de la tienda o premios con nombre propio como una cena, entre los clientes que elige el salón, cada uno con su número del 00 al 99; el ganador sale al azar con una ruleta o lo elige el salón, se le avisa, se entrega el premio y queda el historial. Un tablero a pantalla completa enseña los números libres, ocupados y premiados, y la web anuncia cada sorteo entre las fechas elegidas en /sorteos. Lo que el salón escribe para la web se guarda en los dos idiomas; la app sirve robots.txt, sitemap bilingüe, canónicas y datos estructurados, con scroll suave y animaciones servidos desde el propio proyecto, y páginas de privacidad y términos."
+        },
         {
           "title": "Del ordenador del salón a la nube",
           "text": "La primera versión corría en el ordenador de la peluquería, sobre IIS y un SQL Server local, con la cadena de conexión en el administrador de credenciales de Windows y las claves cifradas con DPAPI. Al pasar a Azure no quise mantener dos códigos: la aplicación detecta dónde se ejecuta y toma cada pieza del sitio adecuado. En Windows sigue usando IIS, DPAPI y el almacén de credenciales; en Azure, la configuración de la Web App, Key Vault y la identidad administrada.\n\nEso obligó a aislar en contratos todo lo que dependía del entorno: dónde se guardan las fotos, cómo se cifran las claves, de dónde sale la contraseña del correo o qué cabecera trae la IP real del visitante."
@@ -272,21 +288,25 @@
         "Cloudflare",
         "MFA",
         "WebUSB",
-        "ClosedXML"
+        "ClosedXML",
+        "GSAP",
+        "Lenis"
       ],
       "art": "salon",
       "featured": false,
       "highlights": [
         "En producción en luciapeluqueriaecologica.com, en español e inglés",
-        "Clientes, visitas, cobros, tickets, catálogo y exportación a Excel",
-        "Agenda propia con disponibilidad y confirmación mediante enlaces privados",
+        "Visitas, cobros con calculadora del cambio, tickets por WebUSB y exportación a Excel",
+        "Productos con stock, código de barras, categorías e historial de costes",
+        "Gastos del salón por tipo, en el panel y en el Excel con el resultado del periodo",
+        "Agenda propia con citas que se cobran desde la agenda y avisos por correo o WhatsApp",
+        "Sorteos con números del 00 al 99, ruleta, tablero a pantalla completa y anuncio en la web",
         "Administración con MFA, sesiones revocables y reseñas verificadas por ticket",
         "Azure App Service Linux B1, Azure SQL Basic y Key Vault en Spain Central",
         "Sin contraseñas: identidad administrada para SQL y Key Vault",
         "GitHub Actions con identidad federada OIDC y aprobación de producción",
         "Migraciones aditivas aplicadas antes de publicar y probadas con datos",
-        "Cloudflare: DNS, certificado de origen, TLS estricto y origen restringido a sus IPs",
-        "Impresora de tickets por WebUSB desde el navegador del salón"
+        "Cloudflare: DNS, certificado de origen, TLS estricto y origen restringido a sus IPs"
       ],
       "links": [
         {

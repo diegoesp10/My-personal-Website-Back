@@ -1,5 +1,5 @@
 {
-  "revision": "ed33babd45514695a1fbc89d2b7565a1",
+  "revision": "e7e040ba4f314248bfe9f26caf8e59c2",
   "profile": {
     "name": "Diego Espina Rodríguez",
     "role": "Backend Developer · .NET / Azure",
@@ -80,7 +80,7 @@
       "title": "Atilen",
       "category": "Full stack",
       "description": "The whole management of an amateur football club, from the dressing room to the box office: squads, training, call-ups, match sheets with a computed rating, video, box office, passes and licences, with .NET 10 and Vue 3.",
-      "details": "Atilen is the platform with which a senior football club, amateur, regional or national, manages itself entirely. It started as Tercer Tiempo, a match-by-match tracker of each player's performance, and has grown to cover the club's daily life: the coaches and their squads, training and call-ups, the sheet of every match with its video and each player's rating, injuries and suspensions, the box office of home matches, the passes with which other clubs see the inside of a match, schedule changes with the opponent and the rating of the referees. The public side of every league (fixtures, standings, official sheets, result predictor and referee ratings) is available without an account.\n\nThere are four ways in: the club, which links its teams and appoints its coaches season by season; the coaching staff, which manages its squad; the player, who links to their profile with a personal code; and accounts without a club, players and coaches with an individual licence for their own tools. The inside of each squad is private: from outside it is only seen with a pass.\n\nBackend in .NET 10, layered, with Minimal APIs, Entity Framework Core and SQL Server, two web processes (API and video service), videos on Cloudflare R2, subscription licences with Stripe, Web Push notifications and queued email. Frontend in Vue 3 with TypeScript, Tailwind 4, Pinia, ECharts and FullCalendar. Everything in containers with Docker Compose and continuous integration on GitHub Actions. In development, in a closed beta with invited clubs.",
+      "details": "Atilen is the platform with which a senior football club, amateur, regional or national, manages itself entirely. It started as Tercer Tiempo, a match-by-match tracker of each player's performance, and has grown to cover the club's daily life: the coaches and their squads, training and call-ups, the sheet of every match with its video and each player's rating, injuries and suspensions, the box office of home matches, the passes with which other clubs see the inside of a match, schedule changes with the opponent and the rating of the referees. The public side of every league (fixtures, standings, official sheets, result predictor and referee ratings) is available without an account.\n\nThere are four ways in: the club, which links its teams and appoints its coaches season by season; the coaching staff, which manages its squad; the player, who links to their profile with a personal code; and accounts without a club, players and coaches with an individual licence for their own tools. The inside of each squad is private: from outside it is only seen with a pass.\n\nBackend in .NET 10, layered, with Minimal APIs, Entity Framework Core and SQL Server, two web processes (API and video service), videos on Cloudflare R2, subscription licences with Stripe, Web Push notifications, queued email, encrypted backups and an activity log. Frontend in Vue 3 with TypeScript, Tailwind 4, Pinia, ECharts and FullCalendar, installable as an app and with the match sheet usable without coverage. Everything in containers with Docker Compose and continuous integration on GitHub Actions with unit, component and end-to-end tests. Ready for the pilot with invited clubs.",
       "sections": [
         {
           "title": "From Tercer Tiempo to Atilen",
@@ -96,7 +96,7 @@
         },
         {
           "title": "Internal sheet, official sheet and computed rating",
-          "text": "After each match the staff records the internal sheet: minutes, goals, assists, shots, passes, saves, cards. Nobody sets a player's rating: it is computed from that data and compared individually, with the team and against the rest of the league. A background job reads the federation's official sheet for the matches of teams with a squad and a comparer sets the two side by side. The team also records the collective data the public sheet lacks (possession, corners, fouls, set pieces) and a player can propose corrections to their line, which the staff decides.\n\nAround the sheet: injuries, with a catalogue of types and body sites, recovery, relapses and private documents, plus proposals drawn from press reports until the coach confirms them; suspensions, computed from the sheets (fifth yellow, two yellows, red) and corrected by what the committee publishes; referee ratings, with a no-vote option and a forbidden-words filter kept by the administrator; and the preview of each match, with probabilities from a Poisson model over the official sheets."
+          "text": "After each match the staff records the internal sheet: minutes, goals, assists, shots, passes, saves, cards. Nobody sets a player's rating: it is computed from that data and compared individually, with the team and against the rest of the league. A background job reads the federation's official sheet for the matches of teams with a squad and a comparer sets the two side by side. The team also records the collective data the public sheet lacks (possession, corners, fouls, set pieces) and a player can propose corrections to their line, which the staff decides. Each line of the sheet carries its version: if two people edit it at once, the second gets a 409 and nobody overwrites anybody; and from the phone the sheet is prepared for the pitch, filled in as a draft and sent when coverage returns.\n\nAround the sheet: injuries, with a catalogue of types and body sites, recovery, relapses and private documents, plus proposals drawn from press reports until the coach confirms them; suspensions, computed from the sheets (fifth yellow, two yellows, red) and corrected by what the committee publishes; referee ratings, with a no-vote option and a forbidden-words filter kept by the administrator; and the preview of each match, with probabilities from a Poisson model over the official sheets."
         },
         {
           "title": "Video: resumable upload, R2, compression and Ojeador",
@@ -111,16 +111,20 @@
           "text": "A match that has not started can ask for another date and time: a negotiation in which the last proposal is the one that counts and the opponent has to accept it; once agreed, if the league has a federation address, it is emailed with both clubs in copy. The official date is never touched: the league's fixtures rule, and simultaneous replies are resolved with concurrency control.\n\nBell alerts belong to any account and also go out as Web Push notifications, encrypted and signed with VAPID, on the browsers where each account enabled them; only the push services of Google, Mozilla, Apple and Microsoft are accepted, and dead subscriptions are removed on their own. Email (password reset, agreed schedule changes) goes through an in-memory queue that never keeps the requester waiting, with retries for transient failures and discard of definitive ones, never logging full addresses or content."
         },
         {
+          "title": "Ready for the pilot: personal data, backups and isolation",
+          "text": "Before opening the pilot, the part nobody sees. Each account can download a ZIP with everything Atilen holds about it and close the account: it is closed on request and deleted after thirty days, with the option to cancel on signing in again; a purge applies the retention periods. An activity log records the administrator's accesses and changes, licences, passes, appointments and passwords, with its viewer and its periods in the privacy policy. Backups are encrypted and restored in a weekly test.\n\nAn isolation test battery walks every endpoint with accounts of another club and forces new endpoints to be covered: each club, only its own. Clubs request the pilot from the app, the administrator gets the alerts and \"My club\" guides the first steps. Coaches can add their qualifications to their profile."
+        },
+        {
           "title": "Architecture and API",
           "text": "The backend separates Domain, Application, Repository, Infrastructure, Hosting, Api and Videos. Endpoints are Minimal APIs grouped by resource that call a facade in one line; validation uses FluentValidation; Identity holds the credentials and the JWT carries the account type. There are two data contexts: the environment's database and a copy of real data with its own lock. The documentation is native OpenAPI 3.1 with a Scalar reference, protected outside development.\n\nErrors come out as ProblemDetails with codes and messages stored in the database. A per-IP and per-endpoint request limit blocks with growing steps. Background jobs (leagues, sheets, renewals, payments, storage alerts) keep a history of every run and every external call, and a hidden admin page, with a QR second factor, launches them and shows live downloads."
         },
         {
           "title": "Frontend, Docker and continuous integration",
-          "text": "The SPA is Vue 3.5 with strict TypeScript, Vite 8 on Rolldown with two own plugins (font preload and a .gz per file that Nginx serves as is), Tailwind 4 with light and dark themes through variables, Pinia, Vue Router with guards and VueUse. ECharts for charts and FullCalendar for the agendas, each in its own chunk; Three.js only to move the background grass with the wind; Plyr for video, jsPDF for the printed sheet and a QR code for the administrator's second factor. A service worker receives the push notifications.\n\nThe API, the video service with ffmpeg and the frontend run in containers joined by one network, with environments for development, fake data, pilot and production. Every pull request to main builds and runs the tests on GitHub Actions with a temporary SQL Server, and main refuses to merge if they fail. Still ahead: the real gateway in production, continuous deployment once there is a server, and opening the beta beyond the invited clubs."
+          "text": "The SPA is Vue 3.5 with strict TypeScript, Vite 8 on Rolldown with two own plugins (font preload and a .gz per file that Nginx serves as is), Tailwind 4 with light and dark themes through variables, Pinia, Vue Router with guards and VueUse. ECharts for charts and FullCalendar for the agendas, each in its own chunk; Three.js only to move the background grass with the wind; Plyr for video, jsPDF for the printed sheet and a QR code for the administrator's second factor. It installs as an app on the phone, with shortcuts, finger-sized targets and notch handled, and a service worker receives the push notifications. It installs with pnpm, passes ESLint without a single warning, unit and component tests with Vitest and end-to-end tests with Playwright against the build with a mocked API, plus Lighthouse in CI; charts and calendar checked at 360 px.\n\nThe API, the video service with ffmpeg and the frontend run in containers joined by one network, with environments for development, fake data, pilot and production. Every pull request to main builds with the analysers in Recommended mode, runs the tests on GitHub Actions with a temporary SQL Server, builds the API and video images and starts the frontend image to check that Nginx serves the site; main refuses to merge if anything fails. Still ahead: the real gateway in production and continuous deployment once there is a server."
         }
       ],
       "year": "2026",
-      "status": "In development · closed beta",
+      "status": "Ready for the pilot · closed beta",
       "url": "",
       "image": "",
       "tags": [
@@ -129,7 +133,6 @@
         "Entity Framework Core",
         "SQL Server",
         "ASP.NET Identity",
-        "JWT",
         "OpenAPI",
         "Stripe",
         "Cloudflare R2",
@@ -139,9 +142,10 @@
         "Vue 3",
         "TypeScript",
         "Tailwind CSS",
-        "Pinia",
         "ECharts",
         "FullCalendar",
+        "Vitest",
+        "Playwright",
         "Docker Compose",
         "GitHub Actions"
       ],
@@ -159,7 +163,11 @@
         "Box office for home matches with a live door link and CSV export",
         "Schedule changes negotiated with the opponent and emailed to the federation",
         "Web Push alerts with VAPID and queued email with retries",
-        "Vue 3, Tailwind 4, ECharts and FullCalendar; Docker Compose and CI on GitHub Actions"
+        "Vue 3, Tailwind 4, ECharts and FullCalendar; Docker Compose and CI on GitHub Actions",
+        "Sheet on the pitch: draft on the phone, sending without coverage and per-line versioning against overwrites",
+        "Personal data: account download as ZIP, deletion after 30 days, activity log and purge",
+        "Encrypted backups with a weekly restore test and isolation tests between clubs",
+        "Installable app; ESLint, Vitest, Playwright and Lighthouse in CI"
       ],
       "links": [
         {
@@ -217,9 +225,17 @@
       "id": "peluqueria-lucia",
       "title": "Peluquería Lucía Espina",
       "category": "Full stack",
-      "description": "Public website and management for a hair salon, in production: ASP.NET Core 10 and SQL Server on Azure App Service, released with GitHub Actions and Cloudflare.",
-      "details": "Website and internal management for the eco-friendly hair salon Peluquería Ecológica Lucía Espina, in production at luciapeluqueriaecologica.com. A single application brings together the salon's public website, in Spanish and English, and a private back office for the daily work: clients and their history, visits and payments, a catalogue with prices, receipts, verified reviews and Excel export.\n\nThe public side includes a built-in booking system: it shows availability, takes appointment requests and confirms them through private links that expire. Reviews are verified with the code of a paid receipt and moderated from the dashboard. The back office requires a password and Microsoft Authenticator, with recovery codes, revocable sessions and CSRF protection.\n\nLayered architecture: Domain, Application, Infrastructure and Web. ASP.NET Core MVC with Razor views, Entity Framework Core and SQL Server; independent libraries for email and WhatsApp. The sections below walk through how I took it from the salon's computer to Azure and how each version is released.",
+      "description": "Public website and full management for a hair salon, in production: ASP.NET Core 10 MVC and SQL Server on Azure App Service, released with GitHub Actions and Cloudflare.",
+      "details": "Website and internal management for the eco-friendly hair salon Peluquería Ecológica Lucía Espina, in production at luciapeluqueriaecologica.com. A single ASP.NET Core 10 MVC application, with Razor views, brings together the salon's public website, in Spanish and English, and a private back office for the daily work: visits and payments, clients with their history, the service catalogue, shop products with their stock, expenses, receipts, verified reviews, prize draws and Excel export for the accountant.\n\nThe public side includes a built-in booking system: it shows availability, takes appointment requests and confirms them through private links that expire; a confirmed appointment is already its visit and is charged from the agenda. Reviews are verified with the code of a paid receipt and moderated from the dashboard. The back office requires a password and Microsoft Authenticator, with recovery codes, revocable sessions and CSRF protection.\n\nLayered architecture: Domain, Application, Infrastructure and Web. Entity Framework Core and SQL Server; independent libraries for email and WhatsApp. The sections below walk through what it manages, how I took it from the salon's computer to Azure and how each version is released.",
       "sections": [
+        {
+          "title": "What the salon manages every day",
+          "text": "Each visit records what is done for each client at that day's price, so changing a catalogue price does not alter what is already recorded. Payment is in cash, by card or split, with a change calculator that adds notes and coins and says what to hand back; until it is paid, the visit can be edited. The receipt prints on the salon's thermal printer over USB from the browser, with WebUSB, also with the website published on Azure.\n\nShop products have a reference, a barcode read with a scanner, photos, categories with soft delete, stock that is deducted on payment and a history of deliveries, uses, counts and purchase cost. The salon's expenses (staff, fees, rent, meals) are recorded with their type and payment method, and appear on the dashboard and in the Excel export, which separates invoiced, collected, expenses and result on different sheets. Each client can have a preferred notification channel, email or WhatsApp, and a service can be marked as compatible with other appointments at the same time, like a dye while it sets."
+        },
+        {
+          "title": "Agenda, prize draws and public website",
+          "text": "The public agenda takes requests at /citas, proposes and confirms through private links that expire, and the dashboard manages it with opening hours, treatments longer than a slot and booking without reloads. Notifications go out by email or WhatsApp according to the client's preference.\n\nPrize draws hand out a batch of prizes, services, shop products or named prizes such as a dinner, among the clients the salon picks, each with a number from 00 to 99; the winner is drawn with a roulette or chosen by the salon, notified, the prize delivered and the history kept. A full-screen board shows free, taken and winning numbers, and the website announces each draw between the chosen dates at /sorteos. What the salon writes for the website is stored in both languages; the app serves robots.txt, a bilingual sitemap, canonicals and structured data, with smooth scrolling and animations served from the project itself, and privacy and terms pages."
+        },
         {
           "title": "From the salon's computer to the cloud",
           "text": "The first version ran on the salon's computer, on IIS with a local SQL Server, with the connection string in the Windows credential manager and the keys encrypted with DPAPI. When moving to Azure I did not want to maintain two code bases: the application detects where it runs and takes each piece from the right place. On Windows it keeps using IIS, DPAPI and the credential store; on Azure, the Web App configuration, Key Vault and the managed identity.\n\nThat meant isolating behind contracts everything that depended on the environment: where photos are stored, how keys are encrypted, where the email password comes from or which header carries the visitor's real IP."
@@ -272,21 +288,25 @@
         "Cloudflare",
         "MFA",
         "WebUSB",
-        "ClosedXML"
+        "ClosedXML",
+        "GSAP",
+        "Lenis"
       ],
       "art": "salon",
       "featured": false,
       "highlights": [
         "In production at luciapeluqueriaecologica.com, in Spanish and English",
-        "Clients, visits, payments, receipts, catalogue and Excel export",
-        "Built-in booking with availability and confirmation through private links",
+        "Visits, payments with a change calculator, receipts over WebUSB and Excel export",
+        "Products with stock, barcodes, categories and cost history",
+        "Salon expenses by type, on the dashboard and in the Excel with the period's result",
+        "Built-in agenda with appointments charged from the agenda and notifications by email or WhatsApp",
+        "Prize draws with numbers from 00 to 99, roulette, full-screen board and website announcement",
         "Back office with MFA, revocable sessions and reviews verified by receipt",
         "Azure App Service Linux B1, Azure SQL Basic and Key Vault in Spain Central",
         "No passwords: managed identity for SQL and Key Vault",
         "GitHub Actions with OIDC federated identity and production approval",
         "Additive migrations applied before publishing and tested with data",
-        "Cloudflare: DNS, origin certificate, strict TLS and origin restricted to its IPs",
-        "Receipt printer over WebUSB from the salon's browser"
+        "Cloudflare: DNS, origin certificate, strict TLS and origin restricted to its IPs"
       ],
       "links": [
         {
